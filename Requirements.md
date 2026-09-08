@@ -2,4 +2,4 @@
 
 | ID | Description | Status | Notes |
 |---|---|---|---|
-| REQ-001 | WAF addon: provision `aws_wafv2_web_acl` (managed rule groups) as a workspace-gated addon, following the `modules/comprehend/` pattern | Done | Single Web ACL per workspace (refactored off an initial map-of-Web-ACLs shape that no caller could ever use, since one ALB accepts only one Web ACL association); see `awsandbox@3b4b135`. `waf` currently disabled in `sandbox`'s `workspace_addons` pending next apply; `alb` remains applied |
+| REQ-001 | WAF addon: provision `aws_wafv2_web_acl` (managed rule groups) as a workspace-gated addon, following the `modules/comprehend/` pattern | Done | Single Web ACL per workspace; `waf` takes the ALB's ARN via `module.alb.arn` (added `modules/alb/outputs.tf`) instead of a name-based `data "aws_lb"` lookup, so a one-pass apply gets a real dependency edge instead of racing a data source against the ALB's creation; see `awsandbox@3b4b135`, `awsandbox@7385e75`. Both `alb` and `waf` currently disabled in `sandbox`'s `workspace_addons` |
